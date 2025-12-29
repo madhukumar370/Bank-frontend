@@ -1,0 +1,65 @@
+
+<div class="login-container">
+  <div class="card">
+    <div class="text-center">
+      <h1>Login</h1>
+      <h6>Please enter username & password</h6>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <!-- Username -->
+      <div class="mb-3 input-group">
+        <label for="username" class="form-label">Username</label>
+        <input
+          id="username"
+          type="text"
+          class="form-control"
+          formControlName="username"
+          placeholder="Enter your username"
+          autocomplete="username"
+        />
+
+        @if (username?.invalid && username?.touched) {
+          <div class="form-text text-warning">
+            @if (username?.errors?.['required']) { <div>Username is required.</div> }
+          </div>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3 input-group">
+        <label for="password" class="form-label">Password</label>
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          formControlName="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+        />
+        @if (password?.invalid && password?.touched) {
+          <div class="form-text text-warning">
+            @if (password?.errors?.['required'])  { <div>Password is required.</div> }
+            @if (password?.errors?.['minlength']) { <div>At least 6 characters.</div> }
+          </div>
+        }
+
+        <!-- ➤ Forgot password link sits right under the password field -->
+        <div class="forgot-row">
+          <a routerLink="/forgot-password" class="forgot-link">Forgot password?</a>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      @if (error)   { <p class="error-message">{{ error }}</p> }
+      @if (success) { <p class="success-message">{{ success }}</p> }
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary mb-2" [disabled]="loginForm.invalid || isSubmitting">
+        @if (isSubmitting) { <span>Logging in…</span> } @else { <span>Login</span> }
+      </button>
+    </form>
+
+    <a routerLink="/register">New User? Click to sign up!!</a>
+  </div>
+</div>
